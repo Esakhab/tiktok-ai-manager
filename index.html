@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok AI Manager</title>
+<meta name="theme-color" content="#090b14">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#090b14;
+ color:#f5f6ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+button,input,select,textarea{font:inherit}
+
+.layout{
+ display:flex;
+ min-height:100vh;
+}
+
+.sidebar{
+ width:245px;
+ background:#101321;
+ border-right:1px solid #252a3b;
+ padding:25px 16px;
+ position:fixed;
+ height:100vh;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ margin-bottom:40px;
+ color:#fff;
+}
+
+.logo span{color:#9b75ff}
+
+.nav{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+}
+
+.nav button{
+ background:transparent;
+ border:0;
+ color:#a8aec3;
+ text-align:left;
+ padding:14px;
+ border-radius:10px;
+ cursor:pointer;
+}
+
+.nav button.active,
+.nav button:hover{
+ background:#29213f;
+ color:white;
+}
+
+.main{
+ margin-left:245px;
+ width:calc(100% - 245px);
+ padding:30px;
+ max-width:1500px;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+ gap:15px;
+}
+
+.topbar h1{font-size:26px}
+
+.status{
+ background:#172b26;
+ color:#62e6b0;
+ padding:9px 13px;
+ border-radius:20px;
+ font-size:12px;
+}
+
+.hero{
+ background:linear-gradient(120deg,#34205d,#172b50);
+ border:1px solid #55417f;
+ border-radius:18px;
+ padding:30px;
+ margin-bottom:25px;
+}
+
+.hero h2{font-size:27px;margin-bottom:10px}
+.hero p{color:#d0c9e9;line-height:1.6}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-bottom:25px;
+}
+
+.card{
+ background:#141827;
+ border:1px solid #282e41;
+ border-radius:15px;
+ padding:20px;
+}
+
+.card h3{
+ color:#aab1c8;
+ font-size:13px;
+ margin-bottom:14px;
+}
+
+.number{
+ font-size:27px;
+ font-weight:bold;
+}
+
+.section{
+ background:#141827;
+ border:1px solid #282e41;
+ border-radius:16px;
+ padding:23px;
+ margin-bottom:22px;
+}
+
+.section h2{
+ font-size:19px;
+ margin-bottom:20px;
+}
+
+.formgrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+
+label{
+ display:block;
+ color:#b5bad0;
+ font-size:13px;
+ margin-bottom:8px;
+}
+
+input,select,textarea{
+ width:100%;
+ background:#0d1120;
+ color:white;
+ border:1px solid #353b52;
+ border-radius:9px;
+ padding:13px;
+ outline:none;
+}
+
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:#a17aff;
+}
+
+.btn{
+ border:0;
+ background:#8b5cf6;
+ color:white;
+ padding:13px 19px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ margin-top:15px;
+}
+
+.btn:hover{background:#7040d8}
+
+.btn.secondary{
+ background:#282e41;
+}
+
+.btn:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.full{width:100%}
+
+.output{
+ background:#0d1120;
+ border:1px solid #343b52;
+ border-radius:10px;
+ padding:18px;
+ margin-top:18px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ min-height:80px;
+}
+
+.hidden{display:none!important}
+
+.feature{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:15px 0;
+ border-bottom:1px solid #282e41;
+}
+
+.feature:last-child{border:0}
+
+.small{
+ color:#929bb5;
+ font-size:12px;
+ margin-top:7px;
+}
+
+.tag{
+ display:inline-block;
+ background:#28213e;
+ color:#c5aaff;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:11px;
+}
+
+.bottom{
+ color:#737d98;
+ font-size:12px;
+ text-align:center;
+ padding:20px;
+}
+
+@media(max-width:950px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+ .sidebar{
+  width:100%;
+  height:auto;
+  position:relative;
+  padding:15px;
+  border-right:0;
+  border-bottom:1px solid #252a3b;
+ }
+ .logo{margin-bottom:15px}
+ .nav{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+ }
+ .nav button{
+  text-align:center;
+  font-size:11px;
+  padding:10px 4px;
+ }
+ .layout{display:block}
+ .main{
+  margin:0;
+  width:100%;
+  padding:17px;
+ }
+ .topbar h1{font-size:21px}
+ .hero{padding:22px}
+ .hero h2{font-size:22px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .card{padding:14px}
+ .number{font-size:22px}
+ .section{padding:17px}
+ .formgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<div class="logo">TIKTOK <span>AI</span></div>
+
+<div class="nav">
+<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+<button onclick="showPage('studio',this)">🎬 AI Studio</button>
+<button onclick="showPage('schedule',this)">📅 Scheduler</button>
+<button onclick="showPage('account',this)">🔗 TikTok Account</button>
+<button onclick="showPage('settings',this)">⚙️ Settings</button>
+</div>
+
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+<h1 id="pageTitle">Dashboard</h1>
+<div class="status">● Preview Mode</div>
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="page">
+
+<div class="hero">
+<h2>Your AI Content Manager 🚀</h2>
+<p>Create English TikTok content about amazing facts,
+motivation, stories and knowledge from one dashboard.</p>
+<button class="btn" onclick="showPage('studio')">
+Open AI Studio →
+</button>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Content Created</h3>
+<div class="number" id="created">0</div>
+<div class="small">This session</div>
+</div>
+
+<div class="card">
+<h3>Scheduled Posts</h3>
+<div class="number" id="scheduled">0</div>
+<div class="small">Upcoming drafts</div>
+</div>
+
+<div class="card">
+<h3>Published Videos</h3>
+<div class="number">0</div>
+<div class="small">Publishing not connected</div>
+</div>
+
+<div class="card">
+<h3>AI Video Engine</h3>
+<div class="number">OFF</div>
+<div class="small">API connection required</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>Content Categories</h2>
+
+<div class="feature">
+<div>🌍 Amazing Facts</div><span class="tag">Active</span>
+</div>
+<div class="feature">
+<div>🔥 Motivation</div><span class="tag">Active</span>
+</div>
+<div class="feature">
+<div>🕵️ Stories & Mysteries</div><span class="tag">Active</span>
+</div>
+<div class="feature">
+<div>📚 Knowledge</div><span class="tag">Active</span>
+</div>
+</div>
+
+<div class="section">
+<h2>Quick Actions</h2>
+<button class="btn" onclick="showPage('studio')">
+Create New Content
+</button>
+<button class="btn secondary" onclick="showPage('schedule')">
+Schedule Content
+</button>
+</div>
+
+</div>
+
+<!-- AI STUDIO -->
+
+<div id="studio" class="page hidden">
+
+<div class="section">
+
+<h2>🎬 AI Content Studio</h2>
+<p class="small">Generate a content idea and script preview.</p>
+
+<div style="margin-top:20px">
+<label>Content Category</label>
+<select id="category">
+<option value="facts">Amazing Facts</option>
+<option value="motivation">Motivation</option>
+<option value="stories">Stories & Mysteries</option>
+<option value="knowledge">Knowledge</option>
+<option value="mixed">Surprise Me</option>
+</select>
+</div>
+
+<div style="margin-top:18px">
+<label>Video Duration</label>
+<select id="duration">
+<option value="15">15 seconds</option>
+<option value="30" selected>30 seconds</option>
+<option value="60">60 seconds</option>
+</select>
+</div>
+
+<div style="margin-top:18px">
+<label>Additional Instructions</label>
+<textarea id="instructions"
+placeholder="Example: Make it interesting, surprising and engaging..."></textarea>
+</div>
+
+<button class="btn full" onclick="generateScript()">
+✨ Generate Script Preview
+</button>
+
+<div id="result" class="output hidden"></div>
+
+<button id="copyBtn" class="btn secondary hidden"
+onclick="copyScript()">Copy Script</button>
+
+<button id="scheduleBtn" class="btn hidden"
+onclick="sendToScheduler()">Schedule This Draft</button>
+
+</div>
+
+<div class="section">
+<h2>🎥 AI Video Generation</h2>
+<p class="small">
+Real AI video generation requires a connected video provider API.
+</p>
+<button class="btn secondary full" onclick="alert(
+'Video engine is awaiting secure backend and provider API connection.'
+)">
+Connect Video Engine
+</button>
+</div>
+
+</div>
+
+<!-- SCHEDULER -->
+
+<div id="schedule" class="page hidden">
+
+<div class="section">
+
+<h2>📅 Content Scheduler</h2>
+
+<label>Post Title</label>
+<input id="postTitle" placeholder="Enter video title">
+
+<div style="margin-top:18px">
+<label>Posting Date</label>
+<input id="postDate" type="date">
+</div>
+
+<div style="margin-top:18px">
+<label>Posting Time</label>
+<input id="postTime" type="time">
+</div>
+
+<button class="btn full" onclick="addSchedule()">
+Save Schedule
+</button>
+
+</div>
+
+<div class="section">
+<h2>Upcoming Drafts</h2>
+<div id="scheduleList">
+<p class="small">No scheduled drafts yet.</p>
+</div>
+</div>
+
+</div>
+
+<!-- ACCOUNT -->
+
+<div id="account" class="page hidden">
+
+<div class="section">
+
+<h2>🔗 TikTok Account Connection</h2>
+
+<p class="small">
+Connect using TikTok's official OAuth and Content Posting API.
+</p>
+
+<div class="feature">
+<div>Account Status</div>
+<span class="tag">Not Connected</span>
+</div>
+
+<div class="feature">
+<div>Publishing Permission</div>
+<span class="tag">Not Granted</span>
+</div>
+
+<button class="btn full" onclick="alert(
+'TikTok OAuth backend and approved developer application are required.'
+)">
+Connect TikTok
+</button>
+
+<p class="small">
+Never enter your TikTok password here. Account connection
+will use official authorization.
+</p>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div id="settings" class="page hidden">
+
+<div class="section">
+
+<h2>⚙️ Settings</h2>
+
+<label>Default Language</label>
+<select>
+<option>English</option>
+</select>
+
+<div style="margin-top:18px">
+<label>Target Audience</label>
+<select>
+<option>Worldwide</option>
+</select>
+</div>
+
+<div style="margin-top:18px">
+<label>Default Content Style</label>
+<select>
+<option>Engaging and Educational</option>
+<option>Storytelling</option>
+<option>Motivational</option>
+</select>
+</div>
+
+<div class="feature">
+<div>Automatic Publishing</div>
+<span class="tag">Awaiting API</span>
+</div>
+
+<div class="feature">
+<div>AI Video Generation</div>
+<span class="tag">Awaiting API</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="bottom">
+TIKTOK AI MANAGER · Your Content Automation Platform
+</div>
+
+</main>
+</div>
+
+<script>
+
+let totalCreated=0;
+let totalScheduled=0;
+let currentScript="";
+
+function showPage(page,button){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.add('hidden');
+});
+
+document.getElementById(page).classList.remove('hidden');
+
+document.querySelectorAll('.nav button').forEach(b=>{
+b.classList.remove('active');
+});
+
+if(button) button.classList.add('active');
+
+const titles={
+dashboard:'Dashboard',
+studio:'AI Content Studio',
+schedule:'Content Scheduler',
+account:'TikTok Account',
+settings:'Settings'
+};
+
+document.getElementById('pageTitle').textContent=titles[page];
+
+}
+
+function generateScript(){
+
+const category=document.getElementById('category').value;
+const duration=document.getElementById('duration').value;
+const instructions=document.getElementById('instructions').value;
+
+const scripts={
+
+facts:[
+"Did you know that octopuses have three hearts? Two pump blood to the gills, while one pumps it to the rest of the body. And here's the surprising part: their blood is blue! Nature is incredible.",
+"Did you know that a day on Venus is longer than its year? Venus takes longer to rotate once than to orbit the Sun. Space is full of surprises!"
+],
+
+motivation:[
+"Your future is built by what you do today. You don't need to be perfect. You need to be consistent. Small actions repeated every day can create extraordinary results. Start now.",
+"Stop waiting for the perfect moment. Every successful person started somewhere. Make mistakes, learn, improve and keep moving. Your next chapter starts with one decision."
+],
+
+stories:[
+"Imagine discovering a mysterious door that nobody in your town remembers building. One night, a strange light appears behind it. Would you open it? Some mysteries are better left unexplored.",
+"At midnight, an old clock suddenly starts ticking after decades of silence. Nobody knows who repaired it. But every night, it stops at exactly the same minute."
+],
+
+knowledge:[
+"Here is a simple productivity trick: instead of writing a huge to-do list, choose just three important tasks for tomorrow. Complete those first. Focus is often more powerful than doing everything at once.",
+"Your brain needs breaks to work effectively. Short periods of focused work followed by rest can help you maintain attention and avoid mental fatigue."
+]
+
+};
+
+let selected=category;
+
+if(category==='mixed'){
+const keys=Object.keys(scripts);
+selected=keys[Math.floor(Math.random()*keys.length)];
+}
+
+const titles={
+facts:'Amazing Fact',
+motivation:'Daily Motivation',
+stories:'Mysterious Story',
+knowledge:'Knowledge'
+};
+
+const script=scripts[selected][
+Math.floor(Math.random()*scripts[selected].length)
+];
+
+currentScript=
+"TITLE: "+titles[selected]+"\n\n"+
+"VIDEO DURATION: "+duration+" seconds\n\n"+
+"HOOK:\n"+script.split('.')[0]+
+".\n\nSCRIPT:\n"+script+
+"\n\nCALL TO ACTION:\nFollow for more interesting content!\n\n"+
+"CAPTION:\nDiscover something new today!\n\n"+
+"HASHTAGS:\n#facts #knowledge #motivation #learnontiktok";
+
+if(instructions){
+currentScript+="\n\nADDITIONAL INSTRUCTIONS:\n"+instructions;
+}
+
+const result=document.getElementById('result');
+
+result.textContent=currentScript;
+result.classList.remove('hidden');
+
+document.getElementById('copyBtn').classList.remove('hidden');
+document.getElementById('scheduleBtn').classList.remove('hidden');
+
+totalCreated++;
+document.getElementById('created').textContent=totalCreated;
+
+}
+
+function copyScript(){
+
+if(!currentScript)return;
+
+navigator.clipboard.writeText(currentScript)
+.then(()=>alert('Script copied!'))
+.catch(()=>alert('Copy not supported by this browser.'));
+
+}
+
+function sendToScheduler(){
+
+showPage('schedule');
+
+const firstLine=currentScript.split('\n')[0];
+document.getElementById('postTitle').value=firstLine.replace('TITLE: ','').trim();
+
+}
+
+function addSchedule(){
+
+const title=document.getElementById('postTitle').value.trim();
+const date=document.getElementById('postDate').value;
+const time=document.getElementById('postTime').value;
+
+if(!title||!date||!time){
+alert('Please enter title, date and time.');
+return;
+}
+
+const item=document.createElement('div');
+item.className='feature';
+
+const details=document.createElement('div');
+const heading=document.createElement('strong');
+heading.textContent=title;
+const small=document.createElement('div');
+small.className='small';
+small.textContent=date+' at '+time;
+
+details.appendChild(heading);
+details.appendChild(small);
+
+const status=document.createElement('span');
+status.className='tag';
+status.textContent='Draft';
+
+item.appendChild(details);
+item.appendChild(status);
+
+const list=document.getElementById('scheduleList');
+
+if(list.textContent.includes('No scheduled drafts')){
+list.innerHTML='';
+}
+
+list.appendChild(item);
+
+totalScheduled++;
+document.getElementById('scheduled').textContent=totalScheduled;
+
+document.getElementById('postTitle').value='';
+alert('Draft schedule saved in this session.');
+
+}
+
+</script>
+
+</body>
+  </html>
+  
