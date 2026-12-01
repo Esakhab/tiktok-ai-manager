@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b14">
 <title>TikTok AI Manager</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -12,7 +13,7 @@ button,input,select,textarea{font:inherit}
 .logo{font-size:23px;font-weight:bold;margin-bottom:15px}
 .logo span{color:#a17aff}
 .nav{display:flex;gap:7px;flex-wrap:wrap}
-.nav button{background:#20243a;color:white;border:0;padding:11px;border-radius:8px}
+.nav button{background:#20243a;color:white;border:0;padding:11px;border-radius:8px;cursor:pointer}
 .nav button.active{background:#7040d8}
 .main{padding:18px;max-width:900px;margin:auto}
 .topbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:20px}
@@ -28,6 +29,7 @@ label{display:block;color:#b5bad0;font-size:13px;margin:15px 0 7px}
 input,select,textarea{width:100%;background:#0d1120;color:white;border:1px solid #353b52;border-radius:9px;padding:12px}
 textarea{min-height:110px;resize:vertical}
 .btn{background:#8b5cf6;color:white;border:0;padding:13px;border-radius:9px;font-weight:bold;margin-top:13px;cursor:pointer}
+.btn:disabled{opacity:.55}
 .secondary{background:#282e41}
 .full{width:100%}
 .hidden{display:none!important}
@@ -38,10 +40,15 @@ textarea{min-height:110px;resize:vertical}
 #progressBar{height:100%;width:0;background:#a17aff}
 .feature{padding:12px 0;border-bottom:1px solid #282e41;display:flex;justify-content:space-between;gap:10px}
 .bottom{text-align:center;color:#737d98;font-size:12px;padding:20px}
-@media(min-width:700px){.sidebar{display:flex;justify-content:space-between;align-items:center}.logo{margin:0}.main{padding:25px}}
+@media(min-width:700px){
+.sidebar{display:flex;justify-content:space-between;align-items:center}
+.logo{margin:0}
+.main{padding:25px}
+}
 </style>
 </head>
 <body>
+
 <aside class="sidebar">
 <div class="logo">TIKTOK <span>AI</span></div>
 <div class="nav">
@@ -63,7 +70,7 @@ textarea{min-height:110px;resize:vertical}
 <section id="dashboard" class="page">
 <div class="hero">
 <h2>Your AI Content Manager 🚀</h2>
-<p>Generate TikTok scripts and create animated vertical videos.</p>
+<p>Generate TikTok scripts, create vertical videos and add AI voiceovers.</p>
 <button class="btn" onclick="showPage('studio')">Open AI Studio</button>
 </div>
 <div class="grid">
@@ -73,11 +80,15 @@ textarea{min-height:110px;resize:vertical}
 <div class="card"><h3>Daily Target</h3><div class="number">3 Videos</div></div>
 </div>
 </section>
-<label>Topic</label>
-<input id="topic" type="text" maxlength="500" placeholder="e.g. 3 surprising facts about space">
+
 <section id="studio" class="page hidden">
 <div class="section">
 <h2>🎬 AI Content Studio</h2>
+
+<label>Video Topic</label>
+<input id="topic" type="text" maxlength="500"
+placeholder="e.g. 3 surprising facts about space">
+
 <label>Category</label>
 <select id="category">
 <option value="facts">Amazing Facts</option>
@@ -86,31 +97,51 @@ textarea{min-height:110px;resize:vertical}
 <option value="knowledge">Knowledge</option>
 <option value="mixed">Surprise Me</option>
 </select>
+
 <label>Duration</label>
 <select id="duration">
 <option value="15">15 seconds</option>
 <option value="30" selected>30 seconds</option>
 <option value="60">60 seconds</option>
 </select>
+
+<label>Voice</label>
+<select id="voice">
+<option value="athena">Athena - Female Voice</option>
+<option value="hera">Hera - Female Voice</option>
+<option value="stella">Stella - Female Voice</option>
+</select>
+
 <label>Instructions</label>
-<textarea id="instructions" placeholder="Make it surprising and engaging..."></textarea>
+<textarea id="instructions" placeholder="Create a powerful hook, interesting narration, unique visuals, caption and hashtags...">Start with a powerful hook. Use simple exciting English. Include accurate facts. Write natural female voiceover narration. Give 3 different visual scene suggestions. End with a follow call to action. Create a unique caption and 5 relevant hashtags. Return TITLE, HOOK, SCRIPT, SCENES, CAPTION and HASHTAGS separately.</textarea>
+
 <button class="btn full" id="generateBtn" onclick="generateScript()">✨ Generate AI Script</button>
 <div id="result" class="output hidden"></div>
 <button id="copyBtn" class="btn secondary hidden" onclick="copyScript()">Copy Script</button>
-<button id="makeVideoBtn" class="btn hidden" onclick="sendToVideo()">🎥 Make Video</button>
+<button id="makeVideoBtn" class="btn hidden" onclick="sendToVideo()">🎥 Make Video With Voice</button>
 <button id="scheduleBtn" class="btn secondary hidden" onclick="sendToScheduler()">Schedule Draft</button>
 </div>
 </section>
 
 <section id="video" class="page hidden">
 <div class="section">
-<h2>🎥 Free Video Creator</h2>
-<p>Creates a 30-second animated vertical video. First version has no voiceover or music.</p>
+<h2>🎥 AI Video Creator</h2>
+<p>Creates an animated vertical video with AI female voiceover. This version uses animated backgrounds and text, not AI-generated stock footage.</p>
+
 <label>Video Script</label>
-<textarea id="videoScript" placeholder="Paste your AI script here..."></textarea>
-<button class="btn full" id="renderBtn" onclick="createVideo()">✨ Create 30-Second Video</button>
+<textarea id="videoScript" placeholder="Your AI script will appear here..."></textarea>
+
+<label>Female Voice</label>
+<select id="videoVoice">
+<option value="athena">Athena</option>
+<option value="hera">Hera</option>
+<option value="stella">Stella</option>
+</select>
+
+<button class="btn full" id="renderBtn" onclick="createVideo()">✨ Create Video With Voice</button>
 <div class="progress"><div id="progressBar"></div></div>
 <p id="videoStatus" class="small">Ready to create your video.</p>
+
 <canvas id="videoCanvas" width="720" height="1280"></canvas>
 <video id="videoPreview" class="hidden" controls playsinline></video>
 <a id="downloadVideo" class="btn full hidden" style="display:block;text-align:center;text-decoration:none" download="tiktok-ai-video.webm">⬇ Download Video</a>
@@ -120,9 +151,12 @@ textarea{min-height:110px;resize:vertical}
 <section id="schedule" class="page hidden">
 <div class="section">
 <h2>📅 Scheduler Drafts</h2>
-<label>Post Title</label><input id="postTitle" placeholder="Video title">
-<label>Date</label><input id="postDate" type="date">
-<label>Time</label><input id="postTime" type="time">
+<label>Post Title</label>
+<input id="postTitle" placeholder="Video title">
+<label>Date</label>
+<input id="postDate" type="date">
+<label>Time</label>
+<input id="postTime" type="time">
 <button class="btn full" onclick="addSchedule()">Save Draft</button>
 <div id="scheduleList" class="output">No drafts yet.</div>
 </div>
@@ -131,7 +165,7 @@ textarea{min-height:110px;resize:vertical}
 <section id="account" class="page hidden">
 <div class="section">
 <h2>🔗 TikTok Account</h2>
-<p>Official TikTok authorization and API approval are required for automatic publishing. Never enter your TikTok password here.</p>
+<p>Official TikTok authorization and API approval are required for automatic public publishing. Never enter your TikTok password here.</p>
 <div class="feature">Account <span class="tag">Not Connected</span></div>
 <div class="feature">Publishing API <span class="tag">Not Approved</span></div>
 </div>
@@ -143,13 +177,18 @@ textarea{min-height:110px;resize:vertical}
 <p>Language: English</p>
 <p>Target audience: Worldwide</p>
 <p>Daily video target: 3</p>
+<p>Video format: Vertical 9:16</p>
+<p>Voice service: Cloudflare Workers AI</p>
 </div>
 </section>
+
 <div class="bottom">TIKTOK AI MANAGER · Free-tier project</div>
 </main>
 
 <script>
 const API_URL="https://tiktok-ai-manager-api.esakhanx123.workers.dev/api/generate";
+const VOICE_URL="https://tiktok-ai-manager-api.esakhanx123.workers.dev/api/voice";
+
 let currentScript="";
 let totalCreated=0;
 let totalScheduled=0;
@@ -160,27 +199,41 @@ function showPage(page,button){
  document.getElementById(page).classList.remove("hidden");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
- const names={dashboard:"Dashboard",studio:"AI Studio",video:"Video Creator",schedule:"Scheduler",account:"TikTok Account",settings:"Settings"};
+ const names={
+  dashboard:"Dashboard",
+  studio:"AI Studio",
+  video:"Video Creator",
+  schedule:"Scheduler",
+  account:"TikTok Account",
+  settings:"Settings"
+ };
  document.getElementById("pageTitle").textContent=names[page];
 }
 
 function formatAIResponse(data){
- let result=data.content??data.result??data.data??data.output??data;
+ let result=data.response??data.content??data.result??data.data??data.output??data;
+
  if(result&&typeof result==="object"&&result.choices?.[0]?.message?.content){
   result=result.choices[0].message.content;
  }
- if(result&&typeof result==="object"&&result.response)result=result.response;
+ if(result&&typeof result==="object"&&result.response){
+  result=result.response;
+ }
  if(typeof result==="string"){
-  try{return formatAIResponse(JSON.parse(result))}catch(e){return result}
+  try{
+   const parsed=JSON.parse(result);
+   if(parsed&&typeof parsed==="object")return formatAIResponse(parsed);
+  }catch(e){}
+  return result;
  }
  if(result&&typeof result==="object"){
   const fields=[
    ["TITLE",["title","video_title"]],
    ["HOOK",["hook","opening_hook"]],
    ["SCRIPT",["script","voiceover","voiceover_script"]],
+   ["SCENES",["scenes","visuals","scene_by_scene_visuals"]],
    ["CAPTION",["caption"]],
-   ["HASHTAGS",["hashtags","tags"]],
-   ["VISUALS",["visuals","scenes","scene_by_scene_visuals"]]
+   ["HASHTAGS",["hashtags","tags"]]
   ];
   const lines=[];
   fields.forEach(([label,keys])=>{
@@ -200,39 +253,81 @@ function formatAIResponse(data){
 }
 
 async function generateScript(){
+ const topicText=document.getElementById("topic").value.trim();
  const category=document.getElementById("category").value;
  const duration=document.getElementById("duration").value;
  const instructions=document.getElementById("instructions").value.trim();
- const names={facts:"Amazing Facts",motivation:"Motivation",stories:"Stories and Mysteries",knowledge:"Knowledge",mixed:"Surprise Me"};
- const topic="Create an engaging English TikTok video about "+names[category]+". Duration "+duration+" seconds. Include a strong hook, voiceover, scene-by-scene visuals, call to action, caption and hashtags. "+instructions;
+ const names={
+  facts:"Amazing Facts",
+  motivation:"Motivation",
+  stories:"Stories and Mysteries",
+  knowledge:"Knowledge",
+  mixed:"Surprise Me"
+ };
+
+ if(!topicText){
+  alert("Please enter a video topic first.");
+  document.getElementById("topic").focus();
+  return;
+ }
+
+ const prompt=
+  "Create an English TikTok video about: "+topicText+
+  ". Category: "+names[category]+
+  ". Target duration: "+duration+" seconds. "+
+  "Return clearly separated TITLE, HOOK, SCRIPT, SCENES, CAPTION and HASHTAGS. "+
+  "SCRIPT must contain only spoken narration. "+
+  "SCENES must contain visual suggestions, not spoken narration. "+
+  instructions;
+
  const button=document.getElementById("generateBtn");
  const result=document.getElementById("result");
  const status=document.getElementById("apiStatus");
+
  button.disabled=true;
  button.textContent="⏳ Generating...";
  result.classList.remove("hidden");
- result.textContent="Please wait. AI is generating...";
+ result.textContent="Please wait. AI is generating your script...";
  status.textContent="● Connecting";
- document.getElementById("copyBtn").classList.add("hidden");
- document.getElementById("makeVideoBtn").classList.add("hidden");
- document.getElementById("scheduleBtn").classList.add("hidden");
+
+ ["copyBtn","makeVideoBtn","scheduleBtn"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
+
  try{
   const response=await fetch(API_URL,{
    method:"POST",
-   headers:{"Content-Type":"application/json","Accept":"application/json"},
-   body:JSON.stringify({topic:topic,category:names[category]})
+   headers:{
+    "Content-Type":"application/json",
+    "Accept":"application/json"
+   },
+   body:JSON.stringify({
+    topic:prompt,
+    category:names[category]
+   })
   });
+
   const data=await response.json();
-  if(!response.ok||data.success===false)throw new Error(data.error||data.message||"API request failed");
+
+  if(!response.ok||!data.success){
+   throw new Error(data.error||data.message||"AI request failed.");
+  }
+
   currentScript=formatAIResponse(data);
-  if(!currentScript||currentScript==="{}")throw new Error("Empty AI response");
+
+  if(!currentScript||currentScript==="{}"){
+   throw new Error("AI returned an empty script.");
+  }
+
   result.textContent=currentScript;
   document.getElementById("copyBtn").classList.remove("hidden");
   document.getElementById("makeVideoBtn").classList.remove("hidden");
   document.getElementById("scheduleBtn").classList.remove("hidden");
+
   totalCreated++;
   document.getElementById("created").textContent=totalCreated;
   status.textContent="● AI Connected";
+
  }catch(error){
   result.textContent="ERROR: "+error.message;
   status.textContent="● Connection Error";
@@ -247,17 +342,21 @@ function copyScript(){
  if(navigator.clipboard){
   navigator.clipboard.writeText(currentScript)
    .then(()=>alert("Script copied!"))
-   .catch(()=>alert("Copy failed."));
- }else alert("Clipboard not supported.");
+   .catch(()=>alert("Copy failed. Please select and copy manually."));
+ }else{
+  alert("Clipboard not supported.");
+ }
 }
 
 function sendToVideo(){
  document.getElementById("videoScript").value=currentScript;
+ document.getElementById("videoVoice").value=document.getElementById("voice").value;
  showPage("video");
 }
 
 function sendToScheduler(){
- document.getElementById("postTitle").value=currentScript.split("\n")[0].replace(/^TITLE:\s*/i,"");
+ const firstLine=currentScript.split("\n").find(line=>line.trim())||"TikTok Video";
+ document.getElementById("postTitle").value=firstLine.replace(/^TITLE:\s*/i,"");
  showPage("schedule");
 }
 
@@ -265,31 +364,49 @@ function addSchedule(){
  const title=document.getElementById("postTitle").value.trim();
  const date=document.getElementById("postDate").value;
  const time=document.getElementById("postTime").value;
- if(!title||!date||!time){alert("Enter title, date and time.");return}
+
+ if(!title||!date||!time){
+  alert("Enter title, date and time.");
+  return;
+ }
+
  const list=document.getElementById("scheduleList");
  if(list.textContent.includes("No drafts yet."))list.textContent="";
+
  const item=document.createElement("p");
  item.textContent=title+" — "+date+" at "+time;
  list.appendChild(item);
+
  totalScheduled++;
  document.getElementById("scheduled").textContent=totalScheduled;
- alert("Draft saved in this browser session only. No automatic TikTok post.");
+ alert("Draft saved in this browser session only. It will not publish automatically.");
+}
+
+function extractNarration(raw){
+ const match=raw.match(/(?:^|\n)\s*SCRIPT\s*:\s*([\s\S]*?)(?=\n\s*(?:SCENES|VISUALS|CAPTION|HASHTAGS|TITLE|HOOK)\s*:|$)/i);
+ if(match&&match[1].trim())return match[1].trim();
+
+ const lines=raw.split("\n").filter(line=>{
+  return !/^\s*(TITLE|HOOK|SCENES|VISUALS|CAPTION|HASHTAGS)\s*:/i.test(line);
+ });
+ return lines.join("\n").trim();
 }
 
 function makeScenes(raw){
- let lines=raw.split(/\n/).map(x=>x.trim()).filter(Boolean);
- lines=lines.filter(x=>!/^#/.test(x));
- lines=lines.filter(x=>!/^(title|caption|hashtags|visuals|video duration):/i.test(x));
- let text=lines.join(" ");
- let sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
+ const narration=extractNarration(raw);
+ let sentences=narration.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
  sentences=sentences.map(s=>s.trim()).filter(s=>s.length>5);
- if(!sentences.length)sentences=[
-  "Discover an amazing mystery of the universe.",
-  "The truth is more surprising than you think.",
-  "Science has revealed something incredible.",
-  "There is still so much left to discover.",
-  "Follow for more amazing facts."
- ];
+
+ if(!sentences.length){
+  sentences=[
+   "Discover an amazing mystery of the universe.",
+   "The truth is more surprising than you think.",
+   "Science has revealed something incredible.",
+   "There is still so much left to discover.",
+   "Follow for more amazing facts."
+  ];
+ }
+
  const scenes=[];
  for(let i=0;i<5;i++){
   const start=Math.floor(i*sentences.length/5);
@@ -308,9 +425,10 @@ function drawScene(ctx,scene,index,elapsed,progress){
   ["#061c2b","#173d55"],
   ["#111025","#352052"]
  ];
+
  const gradient=ctx.createLinearGradient(0,0,w,h);
- gradient.addColorStop(0,colors[index][0]);
- gradient.addColorStop(1,colors[index][1]);
+ gradient.addColorStop(0,colors[index%5][0]);
+ gradient.addColorStop(1,colors[index%5][1]);
  ctx.fillStyle=gradient;
  ctx.fillRect(0,0,w,h);
 
@@ -322,6 +440,7 @@ function drawScene(ctx,scene,index,elapsed,progress){
   ctx.arc(x,y,(i%3)+1,0,Math.PI*2);
   ctx.fill();
  }
+
  ctx.textAlign="center";
  ctx.fillStyle="#c5aaff";
  ctx.font="bold 27px Arial";
@@ -340,15 +459,20 @@ function drawScene(ctx,scene,index,elapsed,progress){
 
  ctx.fillStyle="#fff";
  ctx.font="bold 47px Arial";
+
  const words=scene.split(/\s+/);
- let line="",y=680;
+ let line="";
+ let y=680;
+
  for(let i=0;i<words.length;i++){
   const test=line+words[i]+" ";
   if(ctx.measureText(test).width>590&&line){
    ctx.fillText(line.trim(),w/2,y);
    line=words[i]+" ";
    y+=65;
-  }else line=test;
+  }else{
+   line=test;
+  }
   if(y>1000)break;
  }
  if(line&&y<=1000)ctx.fillText(line.trim(),w/2,y);
@@ -356,13 +480,48 @@ function drawScene(ctx,scene,index,elapsed,progress){
  ctx.fillStyle="#d5c9ff";
  ctx.font="26px Arial";
  ctx.fillText("FOLLOW FOR MORE ✨",w/2,1090);
+
  ctx.fillStyle="rgba(255,255,255,.25)";
  ctx.fillRect(65,1160,590,8);
  ctx.fillStyle="#b48aff";
  ctx.fillRect(65,1160,590*progress,8);
+
  ctx.fillStyle="#fff";
  ctx.font="22px Arial";
  ctx.fillText("TIKTOK AI MANAGER",w/2,1215);
+}
+
+async function getVoiceAudio(text,speaker){
+ const response=await fetch(VOICE_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "Accept":"audio/mpeg"
+  },
+  body:JSON.stringify({
+   text:text,
+   speaker:speaker
+  })
+ });
+
+ if(!response.ok){
+  let message="Voice generation failed.";
+  try{
+   const data=await response.json();
+   message=data.error||data.details||message;
+  }catch(e){}
+  throw new Error(message);
+ }
+
+ const contentType=response.headers.get("content-type")||"";
+ if(contentType.includes("application/json")){
+  const data=await response.json();
+  throw new Error(data.error||"Voice API returned an error.");
+ }
+
+ const blob=await response.blob();
+ if(!blob.size)throw new Error("Voice API returned empty audio.");
+ return blob;
 }
 
 async function createVideo(){
@@ -373,77 +532,75 @@ async function createVideo(){
  const status=document.getElementById("videoStatus");
  const bar=document.getElementById("progressBar");
  const raw=document.getElementById("videoScript").value.trim();
+ const speaker=document.getElementById("videoVoice").value;
 
- if(!raw){alert("Pehle AI script paste karo.");return}
- if(!canvas.captureStream||!window.MediaRecorder){
-  alert("This browser does not support video recording. Please update Chrome.");
+ if(!raw){
+  alert("Pehle AI script generate karo.");
   return;
  }
 
- if(videoURL)URL.revokeObjectURL(videoURL);
+ if(!canvas.captureStream||!window.MediaRecorder){
+  alert("This browser does not support video recording. Update Chrome.");
+  return;
+ }
+
+ const narration=extractNarration(raw);
+ if(!narration){
+  alert("No narration found in the script.");
+  return;
+ }
+ if(narration.length>1200){
+  alert("Voice narration is too long. Please shorten it to 1200 characters.");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="⏳ Preparing voice...";
+ status.textContent="Generating female voiceover...";
+ bar.style.width="0%";
  preview.classList.add("hidden");
  download.classList.add("hidden");
- button.disabled=true;
- button.textContent="⏳ Creating video...";
- status.textContent="Preparing scenes...";
- bar.style.width="0%";
 
- const scenes=makeScenes(raw);
- const ctx=canvas.getContext("2d");
- const stream=canvas.captureStream(30);
- let mime="video/webm";
- if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9"))mime="video/webm;codecs=vp9";
- else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8"))mime="video/webm;codecs=vp8";
-
- let recorder;
- const chunks=[];
+ let audioContext=null;
+ let stream=null;
+ let recorder=null;
+ let source=null;
+ let animationFrame=null;
+ let stopped=false;
 
  try{
-  recorder=new MediaRecorder(stream,{mimeType:mime});
-  recorder.ondataavailable=e=>{
-   if(e.data&&e.data.size)chunks.push(e.data);
-  };
-  recorder.onstop=()=>{
-   stream.getTracks().forEach(t=>t.stop());
-   const blob=new Blob(chunks,{type:"video/webm"});
-   videoURL=URL.createObjectURL(blob);
-   preview.src=videoURL;
-   preview.classList.remove("hidden");
-   download.href=videoURL;
-   download.classList.remove("hidden");
-   status.textContent="Video ready! Tap Download Video.";
-   bar.style.width="100%";
-   button.disabled=false;
-   button.textContent="✨ Create 30-Second Video";
-  };
+  const audioBlob=await getVoiceAudio(narration,speaker);
+  status.textContent="Voice ready. Preparing video...";
 
-  const duration=30000;
-  const start=performance.now();
-  recorder.start(500);
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)throw new Error("Audio is not supported in this browser.");
 
-  function frame(now){
-   const elapsed=now-start;
-   const progress=Math.min(elapsed/duration,1);
-   const index=Math.min(Math.floor(progress*scenes.length),scenes.length-1);
-   drawScene(ctx,scenes[index],index,elapsed,progress);
-   bar.style.width=(progress*100)+"%";
-   status.textContent="Creating video... "+Math.floor(progress*100)+"%";
-   if(elapsed<duration&&recorder.state==="recording"){
-    requestAnimationFrame(frame);
-   }else if(recorder.state==="recording"){
-    recorder.stop();
-   }
+  audioContext=new AudioContextClass();
+  await audioContext.resume();
+
+  const audioBuffer=await audioContext.decodeAudioData(
+   await audioBlob.arrayBuffer()
+  );
+
+  const audioDestination=audioContext.createMediaStreamDestination();
+  source=audioContext.createBufferSource();
+  source.buffer=audioBuffer;
+  source.connect(audioDestination);
+  source.connect(audioContext.destination);
+
+  const canvasStream=canvas.captureStream(30);
+  const combinedStream=new MediaStream([
+   ...canvasStream.getVideoTracks(),
+   ...audioDestination.stream.getAudioTracks()
+  ]);
+  stream=combinedStream;
+
+  let mime="video/webm";
+  if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")){
+   mime="video/webm;codecs=vp9,opus";
+  }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")){
+   mime="video/webm;codecs=vp8,opus";
   }
-  requestAnimationFrame(frame);
- }catch(error){
-  stream.getTracks().forEach(t=>t.stop());
-  status.textContent="Video error: "+error.message;
-  button.disabled=false;
-  button.textContent="✨ Create 30-Second Video";
- }
-}
 
-drawScene(document.getElementById("videoCanvas").getContext("2d"),"Your next amazing video starts here!",0,0,0);
-</script>
-</body>
-</html>
+  const chunks=[];
+  recorder=new MediaRecorder(
