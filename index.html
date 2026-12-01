@@ -1,80 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TikTok AI Manager</title>
-<meta name="theme-color" content="#090b14">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#090b14;color:#f5f6ff;font-family:Arial,sans-serif;min-height:100vh}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b14;color:#f5f6ff;font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#101321;border-right:1px solid #252a3b;padding:25px 16px;position:fixed;height:100vh}
-.logo{font-size:23px;font-weight:900;margin-bottom:40px;color:#fff}
-.logo span{color:#9b75ff}
-.nav{display:flex;flex-direction:column;gap:9px}
-.nav button{background:transparent;border:0;color:#a8aec3;text-align:left;padding:14px;border-radius:10px;cursor:pointer}
-.nav button.active,.nav button:hover{background:#29213f;color:white}
-.main{margin-left:245px;width:calc(100% - 245px);padding:30px;max-width:1500px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-.topbar h1{font-size:26px}
-.status{background:#172b26;color:#62e6b0;padding:9px 13px;border-radius:20px;font-size:12px}
-.hero{background:linear-gradient(120deg,#34205d,#172b50);border:1px solid #55417f;border-radius:18px;padding:30px;margin-bottom:25px}
-.hero h2{font-size:27px;margin-bottom:10px}
-.hero p{color:#d0c9e9;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
-.card,.section{background:#141827;border:1px solid #282e41;border-radius:15px;padding:20px}
-.card h3{color:#aab1c8;font-size:13px;margin-bottom:14px}
-.number{font-size:27px;font-weight:bold}
-.section{border-radius:16px;padding:23px;margin-bottom:22px}
-.section h2{font-size:19px;margin-bottom:20px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-label{display:block;color:#b5bad0;font-size:13px;margin-bottom:8px}
-input,select,textarea{width:100%;background:#0d1120;color:white;border:1px solid #353b52;border-radius:9px;padding:13px;outline:none}
-textarea{min-height:100px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:#a17aff}
-.btn{border:0;background:#8b5cf6;color:white;padding:13px 19px;border-radius:9px;cursor:pointer;font-weight:bold;margin-top:15px}
-.btn:hover{background:#7040d8}
-.btn.secondary{background:#282e41}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.sidebar{background:#101321;padding:16px}
+.logo{font-size:23px;font-weight:bold;margin-bottom:15px}
+.logo span{color:#a17aff}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav button{background:#20243a;color:white;border:0;padding:11px;border-radius:8px}
+.nav button.active{background:#7040d8}
+.main{padding:18px;max-width:900px;margin:auto}
+.topbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:20px}
+.status,.tag{background:#172b26;color:#62e6b0;padding:8px 10px;border-radius:20px;font-size:12px}
+.section,.hero,.card{background:#141827;border:1px solid #282e41;border-radius:14px;padding:18px;margin-bottom:16px}
+.hero{background:linear-gradient(120deg,#34205d,#172b50)}
+h2{font-size:20px;margin-bottom:12px}
+p,.small{color:#aab1c8;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card h3{font-size:13px;color:#aab1c8;margin-bottom:8px}
+.number{font-size:24px;font-weight:bold}
+label{display:block;color:#b5bad0;font-size:13px;margin:15px 0 7px}
+input,select,textarea{width:100%;background:#0d1120;color:white;border:1px solid #353b52;border-radius:9px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+.btn{background:#8b5cf6;color:white;border:0;padding:13px;border-radius:9px;font-weight:bold;margin-top:13px;cursor:pointer}
+.secondary{background:#282e41}
 .full{width:100%}
-.output{background:#0d1120;border:1px solid #343b52;border-radius:10px;padding:18px;margin-top:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px}
 .hidden{display:none!important}
-.feature{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #282e41}
-.feature:last-child{border:0}
-.small{color:#929bb5;font-size:12px;margin-top:7px}
-.tag{display:inline-block;background:#28213e;color:#c5aaff;padding:6px 10px;border-radius:20px;font-size:11px}
-.bottom{color:#737d98;font-size:12px;text-align:center;padding:20px}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){
-.sidebar{width:100%;height:auto;position:relative;padding:15px;border-right:0;border-bottom:1px solid #252a3b}
-.logo{margin-bottom:15px}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.nav button{text-align:center;font-size:11px;padding:10px 4px}
-.layout{display:block}
-.main{margin:0;width:100%;padding:17px}
-.topbar h1{font-size:21px}
-.hero{padding:22px}
-.hero h2{font-size:22px}
-.grid{grid-template-columns:repeat(2,1fr);gap:9px}
-.card{padding:14px}
-.number{font-size:22px}
-.section{padding:17px}
-.formgrid{grid-template-columns:1fr}
-}
+.output{background:#0d1120;padding:14px;border-radius:9px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+#videoCanvas{width:100%;max-width:300px;aspect-ratio:9/16;display:block;margin:15px auto;background:#080b18;border-radius:12px}
+#videoPreview{width:100%;max-width:300px;display:block;margin:15px auto}
+.progress{height:8px;background:#292e40;border-radius:10px;margin-top:14px;overflow:hidden}
+#progressBar{height:100%;width:0;background:#a17aff}
+.feature{padding:12px 0;border-bottom:1px solid #282e41;display:flex;justify-content:space-between;gap:10px}
+.bottom{text-align:center;color:#737d98;font-size:12px;padding:20px}
+@media(min-width:700px){.sidebar{display:flex;justify-content:space-between;align-items:center}.logo{margin:0}.main{padding:25px}}
 </style>
 </head>
 <body>
-<div class="layout">
 <aside class="sidebar">
 <div class="logo">TIKTOK <span>AI</span></div>
 <div class="nav">
-<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+<button class="active" onclick="showPage('dashboard',this)">🏠 Home</button>
 <button onclick="showPage('studio',this)">🎬 AI Studio</button>
+<button onclick="showPage('video',this)">🎥 Video Creator</button>
 <button onclick="showPage('schedule',this)">📅 Scheduler</button>
-<button onclick="showPage('account',this)">🔗 TikTok Account</button>
+<button onclick="showPage('account',this)">🔗 TikTok</button>
 <button onclick="showPage('settings',this)">⚙️ Settings</button>
 </div>
 </aside>
@@ -82,41 +57,27 @@ input:focus,select:focus,textarea:focus{border-color:#a17aff}
 <main class="main">
 <div class="topbar">
 <h1 id="pageTitle">Dashboard</h1>
-<div class="status" id="apiStatus">● AI API Ready</div>
+<span class="status" id="apiStatus">● AI Ready</span>
 </div>
 
-<div id="dashboard" class="page">
+<section id="dashboard" class="page">
 <div class="hero">
 <h2>Your AI Content Manager 🚀</h2>
-<p>Create English TikTok content about amazing facts, motivation, stories and knowledge from one dashboard.</p>
-<button class="btn" onclick="showPage('studio')">Open AI Studio →</button>
+<p>Generate TikTok scripts and create animated vertical videos.</p>
+<button class="btn" onclick="showPage('studio')">Open AI Studio</button>
 </div>
 <div class="grid">
-<div class="card"><h3>Content Created</h3><div class="number" id="created">0</div><div class="small">This session</div></div>
-<div class="card"><h3>Scheduled Posts</h3><div class="number" id="scheduled">0</div><div class="small">Upcoming drafts</div></div>
-<div class="card"><h3>Published Videos</h3><div class="number">0</div><div class="small">Publishing not connected</div></div>
-<div class="card"><h3>AI Video Engine</h3><div class="number">OFF</div><div class="small">Video generation pending</div></div>
+<div class="card"><h3>Scripts Created</h3><div class="number" id="created">0</div></div>
+<div class="card"><h3>Scheduled Drafts</h3><div class="number" id="scheduled">0</div></div>
+<div class="card"><h3>Video Engine</h3><div class="number">READY</div></div>
+<div class="card"><h3>Daily Target</h3><div class="number">3 Videos</div></div>
 </div>
-<div class="section">
-<h2>Content Categories</h2>
-<div class="feature"><div>🌍 Amazing Facts</div><span class="tag">Active</span></div>
-<div class="feature"><div>🔥 Motivation</div><span class="tag">Active</span></div>
-<div class="feature"><div>🕵️ Stories & Mysteries</div><span class="tag">Active</span></div>
-<div class="feature"><div>📚 Knowledge</div><span class="tag">Active</span></div>
-</div>
-<div class="section">
-<h2>Quick Actions</h2>
-<button class="btn" onclick="showPage('studio')">Create New Content</button>
-<button class="btn secondary" onclick="showPage('schedule')">Schedule Content</button>
-</div>
-</div>
+</section>
 
-<div id="studio" class="page hidden">
+<section id="studio" class="page hidden">
 <div class="section">
 <h2>🎬 AI Content Studio</h2>
-<p class="small">Generate real AI content using your Cloudflare AI backend.</p>
-<div style="margin-top:20px">
-<label>Content Category</label>
+<label>Category</label>
 <select id="category">
 <option value="facts">Amazing Facts</option>
 <option value="motivation">Motivation</option>
@@ -124,125 +85,106 @@ input:focus,select:focus,textarea:focus{border-color:#a17aff}
 <option value="knowledge">Knowledge</option>
 <option value="mixed">Surprise Me</option>
 </select>
-</div>
-<div style="margin-top:18px">
-<label>Video Duration</label>
+<label>Duration</label>
 <select id="duration">
 <option value="15">15 seconds</option>
 <option value="30" selected>30 seconds</option>
 <option value="60">60 seconds</option>
 </select>
-</div>
-<div style="margin-top:18px">
-<label>Additional Instructions</label>
-<textarea id="instructions" placeholder="Example: Make it interesting, surprising and engaging..."></textarea>
-</div>
+<label>Instructions</label>
+<textarea id="instructions" placeholder="Make it surprising and engaging..."></textarea>
 <button class="btn full" id="generateBtn" onclick="generateScript()">✨ Generate AI Script</button>
 <div id="result" class="output hidden"></div>
 <button id="copyBtn" class="btn secondary hidden" onclick="copyScript()">Copy Script</button>
-<button id="scheduleBtn" class="btn hidden" onclick="sendToScheduler()">Schedule This Draft</button>
+<button id="makeVideoBtn" class="btn hidden" onclick="sendToVideo()">🎥 Make Video</button>
+<button id="scheduleBtn" class="btn secondary hidden" onclick="sendToScheduler()">Schedule Draft</button>
 </div>
-<div class="section">
-<h2>🎥 AI Video Generation</h2>
-<p class="small">Video generation is our next development stage. The current AI creates scripts only.</p>
-<button class="btn secondary full" onclick="alert('Video engine will be connected in the next development stage.')">Video Engine — Coming Next</button>
-</div>
-</div>
+</section>
 
-<div id="schedule" class="page hidden">
+<section id="video" class="page hidden">
 <div class="section">
-<h2>📅 Content Scheduler</h2>
-<label>Post Title</label>
-<input id="postTitle" placeholder="Enter video title">
-<div style="margin-top:18px"><label>Posting Date</label><input id="postDate" type="date"></div>
-<div style="margin-top:18px"><label>Posting Time</label><input id="postTime" type="time"></div>
-<button class="btn full" onclick="addSchedule()">Save Schedule</button>
+<h2>🎥 Free Video Creator</h2>
+<p>Creates a 30-second animated vertical video. First version has no voiceover or music.</p>
+<label>Video Script</label>
+<textarea id="videoScript" placeholder="Paste your AI script here..."></textarea>
+<button class="btn full" id="renderBtn" onclick="createVideo()">✨ Create 30-Second Video</button>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="videoStatus" class="small">Ready to create your video.</p>
+<canvas id="videoCanvas" width="720" height="1280"></canvas>
+<video id="videoPreview" class="hidden" controls playsinline></video>
+<a id="downloadVideo" class="btn full hidden" style="display:block;text-align:center;text-decoration:none" download="tiktok-ai-video.webm">⬇ Download Video</a>
 </div>
-<div class="section"><h2>Upcoming Drafts</h2><div id="scheduleList"><p class="small">No scheduled drafts yet.</p></div></div>
-</div>
+</section>
 
-<div id="account" class="page hidden">
+<section id="schedule" class="page hidden">
 <div class="section">
-<h2>🔗 TikTok Account Connection</h2>
-<p class="small">Connect using TikTok's official OAuth and Content Posting API.</p>
-<div class="feature"><div>Account Status</div><span class="tag">Not Connected</span></div>
-<div class="feature"><div>Publishing Permission</div><span class="tag">Not Granted</span></div>
-<button class="btn full" onclick="alert('TikTok OAuth backend and approved developer application are required.')">Connect TikTok</button>
-<p class="small">Never enter your TikTok password here. Account connection will use official authorization.</p>
+<h2>📅 Scheduler Drafts</h2>
+<label>Post Title</label><input id="postTitle" placeholder="Video title">
+<label>Date</label><input id="postDate" type="date">
+<label>Time</label><input id="postTime" type="time">
+<button class="btn full" onclick="addSchedule()">Save Draft</button>
+<div id="scheduleList" class="output">No drafts yet.</div>
 </div>
-</div>
+</section>
 
-<div id="settings" class="page hidden">
+<section id="account" class="page hidden">
+<div class="section">
+<h2>🔗 TikTok Account</h2>
+<p>Official TikTok authorization and API approval are required for automatic publishing. Never enter your TikTok password here.</p>
+<div class="feature">Account <span class="tag">Not Connected</span></div>
+<div class="feature">Publishing API <span class="tag">Not Approved</span></div>
+</div>
+</section>
+
+<section id="settings" class="page hidden">
 <div class="section">
 <h2>⚙️ Settings</h2>
-<label>Default Language</label><select><option>English</option></select>
-<div style="margin-top:18px"><label>Target Audience</label><select><option>Worldwide</option></select></div>
-<div style="margin-top:18px"><label>Default Content Style</label><select><option>Engaging and Educational</option><option>Storytelling</option><option>Motivational</option></select></div>
-<div class="feature"><div>Automatic Publishing</div><span class="tag">Awaiting API</span></div>
-<div class="feature"><div>AI Video Generation</div><span class="tag">Awaiting API</span></div>
+<p>Language: English</p>
+<p>Target audience: Worldwide</p>
+<p>Daily video target: 3</p>
 </div>
-</div>
-
-<div class="bottom">TIKTOK AI MANAGER · Your Content Automation Platform</div>
+</section>
+<div class="bottom">TIKTOK AI MANAGER · Free-tier project</div>
 </main>
-</div>
 
 <script>
 const API_URL="https://tiktok-ai-manager-api.esakhanx123.workers.dev/api/generate";
-
+let currentScript="";
 let totalCreated=0;
 let totalScheduled=0;
-let currentScript="";
+let videoURL="";
 
 function showPage(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  document.getElementById(page).classList.remove("hidden");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
- const titles={dashboard:"Dashboard",studio:"AI Content Studio",schedule:"Content Scheduler",account:"TikTok Account",settings:"Settings"};
- document.getElementById("pageTitle").textContent=titles[page];
+ const names={dashboard:"Dashboard",studio:"AI Studio",video:"Video Creator",schedule:"Scheduler",account:"TikTok Account",settings:"Settings"};
+ document.getElementById("pageTitle").textContent=names[page];
 }
 
 function formatAIResponse(data){
- let result=data;
-
- if(data && typeof data==="object"){
-  result=data.content??data.result??data.data??data.output??data;
- }
-
- if(result && typeof result==="object" && result.choices?.[0]?.message?.content){
+ let result=data.content??data.result??data.data??data.output??data;
+ if(result&&typeof result==="object"&&result.choices?.[0]?.message?.content){
   result=result.choices[0].message.content;
  }
-
- if(result && typeof result==="object" && result.response){
-  result=result.response;
- }
-
+ if(result&&typeof result==="object"&&result.response)result=result.response;
  if(typeof result==="string"){
-  try{
-   const parsed=JSON.parse(result);
-   return formatAIResponse(parsed);
-  }catch(e){
-   return result;
-  }
+  try{return formatAIResponse(JSON.parse(result))}catch(e){return result}
  }
-
- if(result && typeof result==="object"){
+ if(result&&typeof result==="object"){
   const fields=[
    ["TITLE",["title","video_title"]],
-   ["VIDEO DURATION",["duration","video_duration"]],
    ["HOOK",["hook","opening_hook"]],
    ["SCRIPT",["script","voiceover","voiceover_script"]],
-   ["CALL TO ACTION",["call_to_action","cta"]],
    ["CAPTION",["caption"]],
    ["HASHTAGS",["hashtags","tags"]],
    ["VISUALS",["visuals","scenes","scene_by_scene_visuals"]]
   ];
-
-  let lines=[];
+  const lines=[];
   fields.forEach(([label,keys])=>{
    for(const key of keys){
-    if(result[key]!==undefined && result[key]!==null){
+    if(result[key]!==undefined&&result[key]!==null){
      let value=result[key];
      if(Array.isArray(value))value=value.join("\n");
      else if(typeof value==="object")value=JSON.stringify(value,null,2);
@@ -251,11 +193,8 @@ function formatAIResponse(data){
     }
    }
   });
-
-  if(lines.length)return lines.join("\n\n");
-  return JSON.stringify(result,null,2);
+  return lines.length?lines.join("\n\n"):JSON.stringify(result,null,2);
  }
-
  return String(result);
 }
 
@@ -263,78 +202,39 @@ async function generateScript(){
  const category=document.getElementById("category").value;
  const duration=document.getElementById("duration").value;
  const instructions=document.getElementById("instructions").value.trim();
+ const names={facts:"Amazing Facts",motivation:"Motivation",stories:"Stories and Mysteries",knowledge:"Knowledge",mixed:"Surprise Me"};
+ const topic="Create an engaging English TikTok video about "+names[category]+". Duration "+duration+" seconds. Include a strong hook, voiceover, scene-by-scene visuals, call to action, caption and hashtags. "+instructions;
  const button=document.getElementById("generateBtn");
  const result=document.getElementById("result");
  const status=document.getElementById("apiStatus");
-
- const categoryNames={
-  facts:"Amazing Facts",
-  motivation:"Motivation",
-  stories:"Stories and Mysteries",
-  knowledge:"Knowledge",
-  mixed:"Surprise Me"
- };
-
- const topic="Create an engaging English TikTok video about "+categoryNames[category]+
- ". The video duration must be "+duration+" seconds. "+
- "Generate a strong hook, voiceover script, scene-by-scene visual suggestions, "+
- "a call to action, caption and relevant hashtags. "+
- (instructions?"Additional instructions: "+instructions:"");
-
  button.disabled=true;
- button.textContent="⏳ Generating with AI...";
- status.textContent="● Connecting to AI";
+ button.textContent="⏳ Generating...";
  result.classList.remove("hidden");
- result.textContent="Please wait. Cloudflare AI is generating your content...";
-
+ result.textContent="Please wait. AI is generating...";
+ status.textContent="● Connecting";
  document.getElementById("copyBtn").classList.add("hidden");
+ document.getElementById("makeVideoBtn").classList.add("hidden");
  document.getElementById("scheduleBtn").classList.add("hidden");
-
  try{
   const response=await fetch(API_URL,{
    method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Accept":"application/json"
-   },
-   body:JSON.stringify({
-    topic:topic,
-    category:categoryNames[category]
-   })
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({topic:topic,category:names[category]})
   });
-
   const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||data.message||"API request failed. HTTP "+response.status);
-  }
-
-  if(data.success===false){
-   throw new Error(data.error||data.message||"AI generation failed.");
-  }
-
+  if(!response.ok||data.success===false)throw new Error(data.error||data.message||"API request failed");
   currentScript=formatAIResponse(data);
-
-  if(!currentScript || currentScript==="{}"){
-   throw new Error("AI returned an empty response. Please try again.");
-  }
-
+  if(!currentScript||currentScript==="{}")throw new Error("Empty AI response");
   result.textContent=currentScript;
   document.getElementById("copyBtn").classList.remove("hidden");
+  document.getElementById("makeVideoBtn").classList.remove("hidden");
   document.getElementById("scheduleBtn").classList.remove("hidden");
-
   totalCreated++;
   document.getElementById("created").textContent=totalCreated;
   status.textContent="● AI Connected";
-  status.style.background="#172b26";
-  status.style.color="#62e6b0";
-
  }catch(error){
-  result.textContent="AI CONNECTION ERROR:\n"+error.message+
-   "\n\nPlease check your internet connection and try again.";
+  result.textContent="ERROR: "+error.message;
   status.textContent="● Connection Error";
-  status.style.background="#3a2025";
-  status.style.color="#ffaaaa";
  }finally{
   button.disabled=false;
   button.textContent="✨ Generate AI Script";
@@ -343,63 +243,206 @@ async function generateScript(){
 
 function copyScript(){
  if(!currentScript)return;
- if(navigator.clipboard && navigator.clipboard.writeText){
+ if(navigator.clipboard){
   navigator.clipboard.writeText(currentScript)
-   .then(()=>alert("AI script copied!"))
-   .catch(()=>alert("Copy failed. Please select and copy the text manually."));
- }else{
-  alert("Clipboard is not supported by this browser.");
- }
+   .then(()=>alert("Script copied!"))
+   .catch(()=>alert("Copy failed."));
+ }else alert("Clipboard not supported.");
+}
+
+function sendToVideo(){
+ document.getElementById("videoScript").value=currentScript;
+ showPage("video");
 }
 
 function sendToScheduler(){
- if(!currentScript)return;
+ document.getElementById("postTitle").value=currentScript.split("\n")[0].replace(/^TITLE:\s*/i,"");
  showPage("schedule");
- const firstLine=currentScript.split("\n")[0];
- document.getElementById("postTitle").value=firstLine.replace(/^TITLE:\s*/i,"").trim();
 }
 
 function addSchedule(){
  const title=document.getElementById("postTitle").value.trim();
  const date=document.getElementById("postDate").value;
  const time=document.getElementById("postTime").value;
+ if(!title||!date||!time){alert("Enter title, date and time.");return}
+ const list=document.getElementById("scheduleList");
+ if(list.textContent.includes("No drafts yet."))list.textContent="";
+ const item=document.createElement("p");
+ item.textContent=title+" — "+date+" at "+time;
+ list.appendChild(item);
+ totalScheduled++;
+ document.getElementById("scheduled").textContent=totalScheduled;
+ alert("Draft saved in this browser session only. No automatic TikTok post.");
+}
 
- if(!title||!date||!time){
-  alert("Please enter title, date and time.");
+function makeScenes(raw){
+ let lines=raw.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ lines=lines.filter(x=>!/^#/.test(x));
+ lines=lines.filter(x=>!/^(title|caption|hashtags|visuals|video duration):/i.test(x));
+ let text=lines.join(" ");
+ let sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
+ sentences=sentences.map(s=>s.trim()).filter(s=>s.length>5);
+ if(!sentences.length)sentences=[
+  "Discover an amazing mystery of the universe.",
+  "The truth is more surprising than you think.",
+  "Science has revealed something incredible.",
+  "There is still so much left to discover.",
+  "Follow for more amazing facts."
+ ];
+ const scenes=[];
+ for(let i=0;i<5;i++){
+  const start=Math.floor(i*sentences.length/5);
+  const end=Math.max(start+1,Math.floor((i+1)*sentences.length/5));
+  scenes.push(sentences.slice(start,end).join(" "));
+ }
+ return scenes;
+}
+
+function drawScene(ctx,scene,index,elapsed,progress){
+ const w=720,h=1280;
+ const colors=[
+  ["#080b22","#30205a"],
+  ["#07182a","#173c60"],
+  ["#160b2c","#421b50"],
+  ["#061c2b","#173d55"],
+  ["#111025","#352052"]
+ ];
+ const gradient=ctx.createLinearGradient(0,0,w,h);
+ gradient.addColorStop(0,colors[index][0]);
+ gradient.addColorStop(1,colors[index][1]);
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,w,h);
+
+ for(let i=0;i<65;i++){
+  const x=(i*137+Math.sin(elapsed/900+i)*18)%w;
+  const y=(i*251+Math.cos(elapsed/1200+i)*25)%h;
+  ctx.fillStyle="rgba(255,255,255,"+(0.2+(i%5)*0.12)+")";
+  ctx.beginPath();
+  ctx.arc(x,y,(i%3)+1,0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.textAlign="center";
+ ctx.fillStyle="#c5aaff";
+ ctx.font="bold 27px Arial";
+ ctx.fillText("AMAZING FACTS",w/2,155);
+
+ ctx.fillStyle="rgba(255,255,255,.12)";
+ ctx.beginPath();
+ ctx.arc(w/2,410,130+Math.sin(elapsed/400)*9,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.strokeStyle="rgba(210,190,255,.6)";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.arc(w/2,410,150,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 47px Arial";
+ const words=scene.split(/\s+/);
+ let line="",y=680;
+ for(let i=0;i<words.length;i++){
+  const test=line+words[i]+" ";
+  if(ctx.measureText(test).width>590&&line){
+   ctx.fillText(line.trim(),w/2,y);
+   line=words[i]+" ";
+   y+=65;
+  }else line=test;
+  if(y>1000)break;
+ }
+ if(line&&y<=1000)ctx.fillText(line.trim(),w/2,y);
+
+ ctx.fillStyle="#d5c9ff";
+ ctx.font="26px Arial";
+ ctx.fillText("FOLLOW FOR MORE ✨",w/2,1090);
+ ctx.fillStyle="rgba(255,255,255,.25)";
+ ctx.fillRect(65,1160,590,8);
+ ctx.fillStyle="#b48aff";
+ ctx.fillRect(65,1160,590*progress,8);
+ ctx.fillStyle="#fff";
+ ctx.font="22px Arial";
+ ctx.fillText("TIKTOK AI MANAGER",w/2,1215);
+}
+
+async function createVideo(){
+ const canvas=document.getElementById("videoCanvas");
+ const preview=document.getElementById("videoPreview");
+ const download=document.getElementById("downloadVideo");
+ const button=document.getElementById("renderBtn");
+ const status=document.getElementById("videoStatus");
+ const bar=document.getElementById("progressBar");
+ const raw=document.getElementById("videoScript").value.trim();
+
+ if(!raw){alert("Pehle AI script paste karo.");return}
+ if(!canvas.captureStream||!window.MediaRecorder){
+  alert("This browser does not support video recording. Please update Chrome.");
   return;
  }
 
- const item=document.createElement("div");
- item.className="feature";
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ preview.classList.add("hidden");
+ download.classList.add("hidden");
+ button.disabled=true;
+ button.textContent="⏳ Creating video...";
+ status.textContent="Preparing scenes...";
+ bar.style.width="0%";
 
- const details=document.createElement("div");
- const heading=document.createElement("strong");
- heading.textContent=title;
- const small=document.createElement("div");
- small.className="small";
- small.textContent=date+" at "+time;
- details.appendChild(heading);
- details.appendChild(small);
+ const scenes=makeScenes(raw);
+ const ctx=canvas.getContext("2d");
+ const stream=canvas.captureStream(30);
+ let mime="video/webm";
+ if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9"))mime="video/webm;codecs=vp9";
+ else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8"))mime="video/webm;codecs=vp8";
 
- const status=document.createElement("span");
- status.className="tag";
- status.textContent="Draft";
+ let recorder;
+ const chunks=[];
 
- item.appendChild(details);
- item.appendChild(status);
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+  recorder.ondataavailable=e=>{
+   if(e.data&&e.data.size)chunks.push(e.data);
+  };
+  recorder.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());
+   const blob=new Blob(chunks,{type:"video/webm"});
+   videoURL=URL.createObjectURL(blob);
+   preview.src=videoURL;
+   preview.classList.remove("hidden");
+   download.href=videoURL;
+   download.classList.remove("hidden");
+   status.textContent="Video ready! Tap Download Video.";
+   bar.style.width="100%";
+   button.disabled=false;
+   button.textContent="✨ Create 30-Second Video";
+  };
 
- const list=document.getElementById("scheduleList");
- if(list.textContent.includes("No scheduled drafts")){
-  list.innerHTML="";
+  const duration=30000;
+  const start=performance.now();
+  recorder.start(500);
+
+  function frame(now){
+   const elapsed=now-start;
+   const progress=Math.min(elapsed/duration,1);
+   const index=Math.min(Math.floor(progress*scenes.length),scenes.length-1);
+   drawScene(ctx,scenes[index],index,elapsed,progress);
+   bar.style.width=(progress*100)+"%";
+   status.textContent="Creating video... "+Math.floor(progress*100)+"%";
+   if(elapsed<duration&&recorder.state==="recording"){
+    requestAnimationFrame(frame);
+   }else if(recorder.state==="recording"){
+    recorder.stop();
+   }
+  }
+  requestAnimationFrame(frame);
+ }catch(error){
+  stream.getTracks().forEach(t=>t.stop());
+  status.textContent="Video error: "+error.message;
+  button.disabled=false;
+  button.textContent="✨ Create 30-Second Video";
  }
- list.appendChild(item);
-
- totalScheduled++;
- document.getElementById("scheduled").textContent=totalScheduled;
- document.getElementById("postTitle").value="";
- alert("Draft schedule saved in this session only.");
 }
+
+drawScene(document.getElementById("videoCanvas").getContext("2d"),"Your next amazing video starts here!",0,0,0);
 </script>
 </body>
- </html>
- 
+</html>
